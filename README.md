@@ -1,5 +1,9 @@
 # SauceDemo Playwright Automation
 ![Test Report](doc/report.png)
+
+## Development Approach
+*This project was built with AI assistance using GitHub Copilot, and reviewed and tested by me.*
+
 ## Overview
 
 This project is a Python 3.10+ UI automation framework for [SauceDemo](https://www.saucedemo.com). It uses pytest, Playwright's synchronous API, and the Page Object Model. Login, cart, and complete checkout behavior are covered by reusable page objects and data-driven tests. Login coverage includes invalid and empty credentials, injection-like input, input lengths, whitespace, Unicode, case sensitivity, repeated failures, and click/Enter submission.
