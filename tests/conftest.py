@@ -1,7 +1,5 @@
-"""Shared pytest fixtures and command-line configuration."""
-
-from pathlib import Path
 import base64
+from pathlib import Path
 from typing import Iterator
 
 import pytest
@@ -72,10 +70,10 @@ def logged_in_page(
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item: pytest.Item):
-    """Attach a self-contained screenshot to the HTML report after failures."""
+    """Attach a labeled screenshot for every completed test call."""
     outcome = yield
     report = outcome.get_result()
-    if report.when != "call" or not report.failed:
+    if report.when != "call" or not (report.passed or report.failed):
         return
 
     page = item.funcargs.get("page")
@@ -96,9 +94,15 @@ def pytest_runtest_makereport(item: pytest.Item):
         )
         return
 
+    status = "PASSED" if report.passed else "FAILED"
+    screenshot_label = f"{item.nodeid} - {status}"
     report_extras = getattr(report, "extras", [])
     screenshot_data = base64.b64encode(screenshot).decode("ascii")
     report_extras.append(
-        pytest_html.extras.image(screenshot_data, mime_type="image/png")
+        pytest_html.extras.image(
+            screenshot_data,
+            name=screenshot_label,
+            mime_type="image/png",
+        )
     )
     report.extras = report_extras

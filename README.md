@@ -1,44 +1,8 @@
-
-## Run instructions
-
-```powershell
-cd saucedemo-automation
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-playwright install
-pytest
-## Run instructions
-
-```powershell
-cd saucedemo-automation
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-playwright install
-pytest
-## Run instructions
-
-```powershell
-cd saucedemo-automation
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-playwright install
-pytest
-## Run instructions
-
-```powershell
-cd saucedemo-automation
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-playwright install
-pytest# SauceDemo Playwright Automation
-
+# SauceDemo Playwright Automation
+![Test Report](docs/report.png)
 ## Overview
 
-This project is a Python 3.10+ UI automation framework for [SauceDemo](https://www.saucedemo.com). It uses pytest, Playwright's synchronous API, and the Page Object Model. Login, cart, and complete checkout behavior are covered by reusable page objects and data-driven tests.
+This project is a Python 3.10+ UI automation framework for [SauceDemo](https://www.saucedemo.com). It uses pytest, Playwright's synchronous API, and the Page Object Model. Login, cart, and complete checkout behavior are covered by reusable page objects and data-driven tests. Login coverage includes invalid and empty credentials, injection-like input, input lengths, whitespace, Unicode, case sensitivity, repeated failures, and click/Enter submission.
 
 ## Prerequisites
 
@@ -91,7 +55,9 @@ pytest --sauce-base-url https://www.saucedemo.com
 
 ## HTML report
 
-Each pytest run generates a self-contained HTML report at `reports/report.html`. Failed test call phases capture a full-page screenshot and attach it to the report. The reports directory is created automatically.
+Each pytest run generates a self-contained HTML report at `reports/report.html`. Every passed or failed test call captures a full-page screenshot. The report displays the screenshot inline for its test entry and labels it with the test name and `PASSED` or `FAILED` status. The reports directory is created automatically.
+
+The login page does not define minimum or maximum credential lengths. Boundary probes use lengths 2 and 255 characters as explicit test values; these tests check that inputs are handled safely and do not imply that the application enforces those limits.
 
 ## CI pipeline
 
