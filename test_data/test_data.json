@@ -1,0 +1,41 @@
+{
+  "users": {
+    "standard": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    "locked_out": {
+      "username": "locked_out_user",
+      "password": "secret_sauce"
+    },
+    "invalid": {
+      "username": "invalid_user",
+      "password": "wrong_password"
+    }
+  },
+  "invalid_login_attempts": [
+    {
+      "username": "invalid_user",
+      "password": "wrong_password",
+      "expected_error": "Epic sadface: Username and password do not match any user in this service"
+    },
+    {
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expected_error": "Epic sadface: Username and password do not match any user in this service"
+    }
+  ],
+  "login_errors": {
+    "locked_out": "Epic sadface: Sorry, this user has been locked out."
+  },
+  "products": [
+    "Sauce Labs Backpack",
+    "Sauce Labs Bike Light",
+    "Sauce Labs Bolt T-Shirt"
+  ],
+  "checkout": {
+    "first_name": "Test",
+    "last_name": "Customer",
+    "postal_code": "12345"
+  }
+}
