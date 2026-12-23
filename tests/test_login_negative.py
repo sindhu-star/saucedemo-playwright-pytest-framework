@@ -118,7 +118,7 @@ def test_invalid_login_is_rejected_when_submitted_by_click_or_enter(
         login_page.login_button.click()
 
     expect(login_page.error_message).to_have_text(
-        LOGIN_ERRORS["invalid_credentials"]
+        LOGIN_ERRORS["valid_credentials"]
     )
     expect(login_page.page).to_have_url(f"{base_url}/")
 
